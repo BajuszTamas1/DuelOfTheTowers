@@ -1,0 +1,44 @@
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+eclipse.project.name = appName + '-core'
+
+repositories{
+  mavenCentral()
+  maven { url 'https://jitpack.io'}
+  flatDir{
+    dirs 'libs'
+  }
+}
+
+dependencies {
+  api "com.badlogicgames.ashley:ashley:$ashleyVersion"
+  api "com.badlogicgames.box2dlights:box2dlights:$box2dlightsVersion"
+  api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
+  api "com.badlogicgames.gdx:gdx-ai:$aiVersion"
+  api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  api "com.github.raeleus:game-jolt-api:$gameJoltApiVersion"
+  implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+  implementation 'org.xerial:sqlite-jdbc:3.36.0.3'
+  implementation 'com.esotericsoftware:kryonet:2.22.0-RC1'
+  implementation 'org.java-websocket:Java-WebSocket:1.5.2'
+  implementation 'com.google.elemental2:elemental2-dom:1.1.0'
+  implementation 'com.google.jsinterop:jsinterop-annotations:2.1.0'
+  implementation 'org.springframework.security:spring-security-core:5.7.8'
+  implementation project(path: ':serverKryonet')
+  testImplementation("junit:junit:4.13.2")
+  testImplementation("org.mockito:mockito-core:5.5.0")
+  testImplementation("org.mockito:mockito-inline:5.2.0")
+  testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.4")
+  testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+  testImplementation 'net.bytebuddy:byte-buddy:1.14.6'
+
+
+    if(enableGraalNative == 'true') {
+    implementation "io.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
+  }
+}
+
+tasks.test{
+  useJUnitPlatform()
+  jvmArgs += ['--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+}
